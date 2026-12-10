@@ -14,6 +14,19 @@ async function tts(text, v, model, key) {
   return Buffer.from(await r.arrayBuffer());
 }
 
+// Voice made by hand in the ElevenLabs site and committed to voice/<date>/:
+// v0.mp3 … v6.mp3, one per line of scripts/voice_text.mjs, in order.
+export function voiceFromRepo(src, dir, count) {
+  const parts = [...Array(count).keys()].map(i => path.join(src, `v${i}.mp3`));
+  if (!parts.every(f => fs.existsSync(f))) {
+    if (fs.existsSync(src)) console.log(`::warning::${src}: khass ${count} fichiers v0..v${count - 1}.mp3`);
+    return null;
+  }
+  const out = parts.map(file => ({ file, dur: probe(file) }));
+  console.log('voice from repo', out.map(o => o.dur.toFixed(2)).join(' '));
+  return out;
+}
+
 export async function makeVoice(lines, dir, v) {
   const key = process.env.ELEVENLABS_API_KEY;
   if (!key) { console.log('::warning::ELEVENLABS_API_KEY ma kaynach: video bla voice'); return null; }

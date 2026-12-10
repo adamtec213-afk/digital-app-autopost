@@ -7,7 +7,7 @@ import { execFileSync } from 'node:child_process';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import puppeteer from 'puppeteer-core';
 import { makePlan } from './plan.mjs';
-import { makeVoice } from './voice.mjs';
+import { makeVoice, voiceFromRepo } from './voice.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
@@ -47,7 +47,9 @@ console.log('image ok');
 // ---- video
 if (!SKIP_VIDEO) {
   const FPS = 30, frames = path.join(OUT, 'frames'), vdir = path.join(OUT, 'voice');
-  const voice = await makeVoice(plan.reel.voice, vdir, cfg.voice);
+  // voice: files committed in voice/<date>/ first (made in the ElevenLabs site), then the API, else none
+  const voice = voiceFromRepo(path.join(ROOT, 'voice', plan.date), vdir, plan.reel.voice.length)
+    || await makeVoice(plan.reel.voice, vdir, cfg.voice);
   const LEAD = .2, GAP = .45;
   let durations = null;
   if (voice) {

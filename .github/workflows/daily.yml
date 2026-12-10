@@ -2,8 +2,8 @@ name: Daily Instagram post
 
 on:
   schedule:
-    # 18:00 UTC = 19:00 f lmghrib (GitHub ymken yt3ettel chwiya, 5-30 d9i9a)
-    - cron: "0 18 * * *"
+    # 19:00 UTC = 19:00 f lmghrib (lmghrib daba UTC+0). GitHub ymken yt3ettel chwiya, 5-30 d9i9a
+    - cron: "0 19 * * *"
   workflow_dispatch:
     inputs:
       publish:
