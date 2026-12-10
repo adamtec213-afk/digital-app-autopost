@@ -1,0 +1,71 @@
+name: Daily Instagram post
+
+on:
+  schedule:
+    # 18:00 UTC = 19:00 f lmghrib (GitHub ymken yt3ettel chwiya, 5-30 d9i9a)
+    - cron: "0 18 * * *"
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publier f Instagram? (false = ghir génération)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency: daily-post
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      PUBLISH: ${{ github.event_name == 'schedule' || inputs.publish }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Fonts + ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-noto-color-emoji > /dev/null
+
+      - run: npm ci
+
+      - name: Generate image + video
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: node scripts/render.mjs
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: post-${{ github.run_id }}
+          path: out/
+          retention-days: 7
+
+      - name: Host image (branch media)
+        id: host
+        if: env.PUBLISH == 'true'
+        run: |
+          mkdir -p /tmp/media && cp out/post.jpg /tmp/media/post.jpg && cd /tmp/media
+          git init -q -b media
+          git add post.jpg
+          git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -q -m "post $(date -u +%F)"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" media
+          echo "url=https://raw.githubusercontent.com/${REPO}/$(git rev-parse HEAD)/post.jpg" >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+
+      - name: Publish to Instagram
+        if: env.PUBLISH == 'true'
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IMAGE_URL: ${{ steps.host.outputs.url }}
+        run: |
+          sleep 20
+          node scripts/post_instagram.mjs

@@ -1,0 +1,34 @@
+{
+  "igUserId": "17841449212850489",
+  "graphVersion": "v21.0",
+  "products": ["capcut", "chatgpt"],
+  "designs": ["A", "B"],
+  "hooksPerProduct": 3,
+  "hashtags": "#maroc #morocco #casablanca #rabat #marrakech #digitalapp #abonnement",
+  "captions": {
+    "capcut": {
+      "image": [
+        "🔥 CapCut PRO b a7san taman f lmghrib!\n\n✅ 1 Mois: 30 DH\n✅ 3 Mois: 50 DH\n⭐ 1 An: 120 DH (ghir 10 DH f chhar)\n\n🛡️ Garantie 100% · ⚡ Activation f d9aye9\n📲 WhatsApp: 07 30 94 14 23",
+        "Montage bla watermark w export 4K 🎬\nCapCut PRO daba b 30 DH f chhar, wla 120 DH l l-3am kamel!\n\n🛡️ Garantie · ⚡ Activation rapide\n📲 Sifet lina f WhatsApp: 07 30 94 14 23",
+        "Bghiti tmonti b7al les pros? 🎥\nCapCut PRO: 30 DH / 50 DH / 120 DH\nKolchi m7loul: outils IA, 4K, bla watermark.\n\n📲 WhatsApp: 07 30 94 14 23"
+      ],
+      "reel": [
+        "Safi m3a l-watermark! 🚫 CapCut PRO b taman dyal kass d l-9ahwa ☕\n1 Mois 30 DH · 3 Mois 50 DH · 1 An 120 DH\n📲 WhatsApp: 07 30 94 14 23",
+        "CapCut PRO ✋ bla watermark, export 4K, outils IA 🔥\nGarantie 100% w activation f d9i9a.\n📲 07 30 94 14 23",
+        "Tmonta b7al l-pros b 10 DH f chhar 😎 (offre 1 An b 120 DH)\n📲 WhatsApp: 07 30 94 14 23"
+      ]
+    },
+    "chatgpt": {
+      "image": [
+        "🤖 ChatGPT PLUS b a7san taman f lmghrib!\n\n✅ 1 Mois: 30 DH\n✅ 3 Mois: 50 DH\n⭐ 1 An: 120 DH (ghir 10 DH f chhar)\n\n🛡️ Garantie 100% · ⚡ Activation f d9aye9\n📲 WhatsApp: 07 30 94 14 23",
+        "Modèles avancés, génération tsawer w analyse dyal les fichiers 🚀\nChatGPT PLUS daba b 30 DH f chhar!\n\n🛡️ Garantie · ⚡ Activation rapide\n📲 WhatsApp: 07 30 94 14 23",
+        "Khddem b IA b7al l-pros 💡\nChatGPT PLUS: 30 DH / 50 DH / 120 DH\n\n📲 Sifet lina f WhatsApp: 07 30 94 14 23"
+      ],
+      "reel": [
+        "Safi m3a l-limite! 🤖 ChatGPT PLUS b taman dyal kass d l-9ahwa ☕\n1 Mois 30 DH · 3 Mois 50 DH · 1 An 120 DH\n📲 WhatsApp: 07 30 94 14 23",
+        "ChatGPT PLUS ⚡ modèles avancés, tsawer, fichiers.\nGarantie 100% w activation f d9i9a.\n📲 07 30 94 14 23",
+        "IA bla 7doud b 10 DH f chhar 😎 (offre 1 An b 120 DH)\n📲 WhatsApp: 07 30 94 14 23"
+      ]
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "digital-app-autopost",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "render": "node scripts/render.mjs",
+    "post": "node scripts/post_instagram.mjs"
+  },
+  "dependencies": {
+    "puppeteer-core": "^24.0.0"
+  }
+}
