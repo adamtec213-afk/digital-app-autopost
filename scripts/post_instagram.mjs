@@ -8,7 +8,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'out');
 const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'content.json'), 'utf8'));
 const meta = JSON.parse(fs.readFileSync(path.join(OUT, 'meta.json'), 'utf8'));
-const TOKEN = process.env.IG_TOKEN;
+let TOKEN = process.env.IG_TOKEN;
 const DRY = process.argv.includes('--dry-run');
 const ONLY = (() => { const i = process.argv.indexOf('--only'); return i > 0 ? process.argv[i + 1] : null; })();
 const G = `https://graph.facebook.com/${cfg.graphVersion}`;
@@ -74,6 +74,23 @@ async function postReel() {
   if (!up.ok || uj.success === false) throw new Error('reel upload failed: ' + JSON.stringify(uj));
   await waitReady(id, 'reel');
   console.log('reel published:', await publish(id));
+}
+
+// IG_TOKEN may be a (long-lived) User token or a Page token. If it is a User token,
+// swap it for the Page token of cfg.pageId (needed for the hidden photo upload).
+async function resolvePageToken() {
+  const r = await fetch(`${G}/me/accounts?${new URLSearchParams({ fields: 'id,access_token', limit: '100', access_token: TOKEN })}`);
+  const j = await r.json();
+  if (j.error) {
+    if (j.error.code === 190) throw new Error('IG_TOKEN expired or invalid: generate a new one (see README).');
+    return; // already a Page token (me/accounts is not available for Pages)
+  }
+  const page = (j.data || []).find(p => p.id === cfg.pageId);
+  if (page) TOKEN = page.access_token;
+}
+
+if (!DRY) {
+  try { await resolvePageToken(); } catch (e) { console.error(e.message); process.exit(1); }
 }
 
 let failed = 0;
