@@ -12,7 +12,7 @@ on:
         default: false
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency: daily-post
 
@@ -47,25 +47,8 @@ jobs:
           path: out/
           retention-days: 7
 
-      - name: Host image (branch media)
-        id: host
-        if: env.PUBLISH == 'true'
-        run: |
-          mkdir -p /tmp/media && cp out/post.jpg /tmp/media/post.jpg && cd /tmp/media
-          git init -q -b media
-          git add post.jpg
-          git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -q -m "post $(date -u +%F)"
-          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" media
-          echo "url=https://raw.githubusercontent.com/${REPO}/$(git rev-parse HEAD)/post.jpg" >> "$GITHUB_OUTPUT"
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
-
       - name: Publish to Instagram
         if: env.PUBLISH == 'true'
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
-          IMAGE_URL: ${{ steps.host.outputs.url }}
-        run: |
-          sleep 20
-          node scripts/post_instagram.mjs
+        run: node scripts/post_instagram.mjs

@@ -39,10 +39,24 @@ async function publish(creationId) {
   return permalink;
 }
 
+// Instagram needs a public image_url: upload the JPEG to the Facebook Page as a hidden, temporary
+// (unpublished) photo and use its CDN URL. Needs a Page token with pages_manage_posts.
+async function hostOnPage(file) {
+  const fd = new FormData();
+  fd.append('source', new Blob([fs.readFileSync(file)], { type: 'image/jpeg' }), 'post.jpg');
+  fd.append('published', 'false');
+  fd.append('temporary', 'true');
+  fd.append('access_token', TOKEN);
+  const r = await fetch(`${G}/${cfg.pageId}/photos`, { method: 'POST', body: fd });
+  const j = await r.json();
+  if (!r.ok || j.error) throw new Error('page photo upload: ' + JSON.stringify(j.error || j));
+  const { images } = await api('GET', `${G}/${j.id}`, { fields: 'images' });
+  return images.sort((a, b) => b.width - a.width)[0].source;
+}
+
 async function postImage() {
-  const url = process.env.IMAGE_URL;
-  if (!url) throw new Error('IMAGE_URL missing');
-  if (DRY) return console.log('[dry] image', url);
+  if (DRY) return console.log('[dry] image', path.join(OUT, 'post.jpg'));
+  const url = process.env.IMAGE_URL || await hostOnPage(path.join(OUT, 'post.jpg'));
   const { id } = await api('POST', `${G}/${IG}/media`, { image_url: url, caption: meta.image.caption });
   await waitReady(id, 'image');
   console.log('image published:', await publish(id));
