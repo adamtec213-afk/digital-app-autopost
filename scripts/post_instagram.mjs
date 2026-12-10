@@ -93,6 +93,16 @@ if (!DRY) {
   try { await resolvePageToken(); } catch (e) { console.error(e.message); process.exit(1); }
 }
 
+// --check: verify the token can reach the Page and the Instagram account, publish nothing.
+if (process.argv.includes('--check')) {
+  try {
+    const { username } = await api('GET', `${G}/${IG}`, { fields: 'username' });
+    const { name } = await api('GET', `${G}/${cfg.pageId}`, { fields: 'name' });
+    console.log(`token OK: page "${name}", instagram @${username}`);
+    process.exit(0);
+  } catch (e) { console.error('token check FAILED:', e.message); process.exit(1); }
+}
+
 let failed = 0;
 for (const [name, fn] of [['image', postImage], ['reel', postReel]]) {
   if (ONLY && ONLY !== name) continue;

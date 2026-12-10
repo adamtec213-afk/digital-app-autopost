@@ -47,6 +47,12 @@ jobs:
           path: out/
           retention-days: 7
 
+      - name: Check token (no publishing)
+        if: env.PUBLISH != 'true'
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: node scripts/post_instagram.mjs --check
+
       - name: Publish to Instagram
         if: env.PUBLISH == 'true'
         env:
