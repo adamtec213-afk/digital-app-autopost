@@ -1,0 +1,30 @@
+/* Shared theme + background styles. Colors come from CSS variables set per day. */
+:root { --g: #2bff4f; --g2: #14c93a; --ink: #041a08; --bg: #050806; --fg: #fff; --mut: #b9c9bc; --warn: #ff4d4d;
+  --head: "Segoe UI", "Noto Sans"; --track: -4px;
+  --gA: color-mix(in srgb, var(--g) 35%, transparent); --gB: color-mix(in srgb, var(--g) 12%, transparent);
+  --line: color-mix(in srgb, var(--g) 8%, transparent);
+  --card: color-mix(in srgb, var(--fg) 7%, transparent); --card2: color-mix(in srgb, var(--fg) 2%, transparent);
+  --edge: color-mix(in srgb, var(--fg) 14%, transparent); }
+body { background: var(--bg); color: var(--fg);
+  font-family: "Segoe UI", "Noto Sans", "Noto Sans Arabic", "Noto Color Emoji", Arial, sans-serif; }
+.hfont { font-family: var(--head), "Segoe UI", "Noto Sans", "Noto Sans Arabic", "Noto Color Emoji", Arial, sans-serif; letter-spacing: var(--track); }
+body.upper .hfont { text-transform: uppercase; }
+
+.bgl { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.bgl .pat { position: absolute; inset: -80px; }
+.bgl .glowA { position: absolute; width: 1100px; height: 1100px; border-radius: 50%; background: radial-gradient(circle, var(--gA), transparent 60%); }
+.bgl .glowB { position: absolute; width: 900px; height: 900px; border-radius: 50%; background: radial-gradient(circle, var(--gB), transparent 60%); }
+
+.bg-grid .pat { background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 60px 60px; mask-image: radial-gradient(ellipse at 50% 40%, #000 25%, transparent 75%); }
+.bg-dots .pat { background-image: radial-gradient(color-mix(in srgb, var(--g) 22%, transparent) 2.5px, transparent 3px);
+  background-size: 44px 44px; mask-image: radial-gradient(ellipse at 50% 40%, #000 30%, transparent 80%); }
+.bg-stripes .pat { background-image: repeating-linear-gradient(-35deg, var(--line) 0 18px, transparent 18px 60px);
+  mask-image: linear-gradient(180deg, #000, transparent 85%); }
+.bg-rings .pat { background-image: repeating-radial-gradient(circle at 50% 38%, transparent 0 70px, var(--line) 70px 73px); }
+.bg-aurora .pat { background:
+  radial-gradient(60% 40% at 20% 20%, color-mix(in srgb, var(--g) 28%, transparent), transparent 70%),
+  radial-gradient(50% 40% at 85% 70%, color-mix(in srgb, var(--g2) 30%, transparent), transparent 70%),
+  radial-gradient(40% 30% at 40% 95%, color-mix(in srgb, var(--warn) 14%, transparent), transparent 70%); filter: blur(10px); }
+.bg-plain .pat { background: linear-gradient(160deg, color-mix(in srgb, var(--g) 10%, var(--bg)), var(--bg) 55%, color-mix(in srgb, var(--g2) 14%, var(--bg))); }
+.bg-aurora .glowA, .bg-plain .glowB { display: none; }

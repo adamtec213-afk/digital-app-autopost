@@ -2,240 +2,233 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<link rel="stylesheet" href="bg.css">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  :root { --g: #2bff4f; --g2: #14c93a; --ink: #041a08; --bg: #050806; --mut: #b9c9bc; }
-  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
-  body { font-family: "Segoe UI", "Noto Sans", "Noto Sans Arabic", "Noto Color Emoji", Arial, sans-serif; color: #fff; position: relative; }
-  .bg { position: absolute; inset: 0; }
-  .grid { position: absolute; inset: -60px;
-    background-image: linear-gradient(rgba(43,255,79,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(43,255,79,.07) 1px, transparent 1px);
-    background-size: 60px 60px; mask-image: radial-gradient(ellipse at 50% 45%, #000 25%, transparent 75%); }
-  .glow { position: absolute; width: 1200px; height: 1200px; border-radius: 50%; background: radial-gradient(circle, rgba(43,255,79,.30), transparent 60%); }
-  .flash { position: absolute; inset: 0; background: var(--g); opacity: 0; }
-
+  html, body { width: 1080px; height: 1920px; overflow: hidden; }
+  body { position: relative; }
+  .flash { position: absolute; inset: 0; background: var(--g); opacity: 0; z-index: 9; }
   .scene { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 80px; opacity: 0; }
   .el { will-change: transform, opacity; }
+  svg.i { stroke: var(--g); }
 
-  /* persistent brand bar */
   .brand { position: absolute; top: 120px; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 18px; z-index: 5; }
   .logo { width: 90px; height: 90px; border-radius: 50%; background: var(--g); display: flex; align-items: center; justify-content: center;
-    font-weight: 900; font-size: 40px; color: var(--ink); letter-spacing: -2px; box-shadow: 0 0 40px rgba(43,255,79,.55); }
+    font-weight: 900; font-size: 40px; color: var(--ink); letter-spacing: -2px; box-shadow: 0 0 40px var(--gA); }
   .bname { font-size: 32px; font-weight: 800; letter-spacing: 5px; text-align: left; line-height: 1.05; }
   .bname small { display: block; font-size: 22px; font-weight: 600; letter-spacing: 2px; color: var(--g); }
 
-  /* S1 */
-  .wm { position: absolute; font-size: 120px; font-weight: 900; color: rgba(255,255,255,.10); letter-spacing: 6px; transform: rotate(-25deg); white-space: nowrap; }
+  /* S1 hook */
+  .wm { position: absolute; font-size: 120px; font-weight: 900; color: color-mix(in srgb, var(--fg) 10%, transparent); letter-spacing: 6px; white-space: nowrap; }
   .q { font-size: 92px; font-weight: 900; line-height: 1.1; }
-  .q .hl { color: #ff4d4d; }
-  .xmark { position: absolute; width: 760px; height: 22px; background: #ff3b3b; border-radius: 12px; box-shadow: 0 0 40px rgba(255,59,59,.6); }
+  .q .hl { color: var(--warn); }
+  .xmark { position: absolute; width: 760px; height: 22px; background: var(--warn); border-radius: 12px; box-shadow: 0 0 40px color-mix(in srgb, var(--warn) 60%, transparent); }
 
-  /* S2 */
+  /* S2 reveal */
   .safi { font-size: 70px; font-weight: 900; color: var(--g); letter-spacing: 4px; }
-  .cc { font-size: 190px; font-weight: 900; letter-spacing: -6px; line-height: 1; margin-top: 20px; }
-  .pro { display: inline-block; margin-top: 26px; font-size: 120px; font-weight: 900; background: var(--g); color: var(--ink); padding: 6px 46px 16px; border-radius: 28px; box-shadow: 0 20px 80px rgba(43,255,79,.5); }
+  .cc { font-size: 190px; font-weight: 900; line-height: 1; margin-top: 20px; }
+  .cc.long { font-size: 160px; }
+  .pro { display: inline-block; margin-top: 26px; font-size: 120px; font-weight: 900; background: var(--g); color: var(--ink); padding: 6px 46px 16px; border-radius: 28px; box-shadow: 0 20px 80px var(--gA); letter-spacing: 0; }
 
-  /* S3 */
+  /* S3 brand */
   .bigLogo { width: 260px; height: 260px; border-radius: 50%; background: var(--g); color: var(--ink); font-size: 120px; font-weight: 900; letter-spacing: -6px;
-    display: flex; align-items: center; justify-content: center; box-shadow: 0 0 120px rgba(43,255,79,.6); }
+    display: flex; align-items: center; justify-content: center; box-shadow: 0 0 120px var(--gA); }
   .daName { font-size: 96px; font-weight: 900; letter-spacing: 10px; margin-top: 50px; }
   .coffee { font-size: 54px; font-weight: 700; color: var(--mut); margin-top: 30px; line-height: 1.3; }
   .coffee b { color: var(--g); }
 
-  /* S4 */
+  /* S4 prices */
   .ttl { font-size: 64px; font-weight: 900; letter-spacing: 4px; color: var(--g); margin-bottom: 60px; }
   .plan { width: 920px; display: flex; align-items: center; justify-content: space-between; padding: 40px 50px; border-radius: 36px; margin-bottom: 34px;
-    background: linear-gradient(90deg, rgba(255,255,255,.08), rgba(255,255,255,.02)); border: 3px solid rgba(255,255,255,.14); position: relative; }
+    background: linear-gradient(90deg, var(--card), var(--card2)); border: 3px solid var(--edge); position: relative; }
   .plan .d { font-size: 64px; font-weight: 900; text-align: left; }
-  .plan .d span { display: block; font-size: 30px; font-weight: 600; color: #93a596; }
+  .plan .d span { display: block; font-size: 30px; font-weight: 600; color: var(--mut); }
   .plan .p { font-size: 130px; font-weight: 900; letter-spacing: -4px; line-height: 1; }
   .plan .p small { font-size: 46px; color: var(--g); letter-spacing: 0; margin-left: 8px; }
-  .plan.best { background: linear-gradient(90deg, var(--g), var(--g2)); border-color: var(--g); color: var(--ink); box-shadow: 0 0 90px rgba(43,255,79,.45); }
+  .plan.best { background: linear-gradient(90deg, var(--g), var(--g2)); border-color: var(--g); color: var(--ink); box-shadow: 0 0 90px var(--gA); }
   .plan.best .d span, .plan.best .p small { color: var(--ink); }
-  .rib { position: absolute; top: -26px; right: 40px; background: #fff; color: var(--ink); font-size: 28px; font-weight: 900; letter-spacing: 2px; padding: 8px 24px; border-radius: 999px; }
+  .rib { position: absolute; top: -26px; right: 40px; background: var(--fg); color: var(--bg); font-size: 28px; font-weight: 900; letter-spacing: 2px; padding: 8px 24px; border-radius: 999px; }
 
-  /* S5 */
+  /* S5 features */
   .feat { width: 900px; display: flex; align-items: center; gap: 36px; padding: 40px 50px; border-radius: 36px; margin-bottom: 34px;
-    background: rgba(255,255,255,.06); border: 3px solid rgba(43,255,79,.35); }
+    background: var(--card); border: 3px solid color-mix(in srgb, var(--g) 35%, transparent); }
   .feat svg { width: 96px; height: 96px; flex: none; }
   .feat div { font-size: 66px; font-weight: 900; text-align: left; }
 
-  /* S6 */
+  /* S6 trust */
   .shield { width: 330px; height: 330px; }
   .gar { font-size: 120px; font-weight: 900; line-height: 1; margin-top: 40px; }
   .gar span { color: var(--g); }
   .act { margin-top: 50px; font-size: 56px; font-weight: 800; padding: 22px 50px; border-radius: 999px; border: 3px solid var(--g); color: var(--g); }
 
-  /* S7 */
+  /* S7 cta */
   .cta1 { font-size: 72px; font-weight: 900; line-height: 1.1; }
   .wa { margin-top: 70px; width: 940px; padding: 50px 40px; border-radius: 40px; background: #25d366; color: #052b12; display: flex; flex-direction: column; align-items: center; gap: 10px; }
   .wa .t { font-size: 40px; font-weight: 800; display: flex; align-items: center; gap: 18px; }
   .wa .t svg { width: 64px; height: 64px; }
   .wa .n { font-size: 108px; font-weight: 900; letter-spacing: 2px; }
-  .ig { margin-top: 36px; width: 940px; padding: 40px; border-radius: 40px; background: rgba(255,255,255,.07); border: 3px solid rgba(255,255,255,.18); display: flex; align-items: center; justify-content: center; gap: 26px; }
-  .ig svg { width: 84px; height: 84px; }
+  .ig { margin-top: 36px; width: 940px; padding: 40px; border-radius: 40px; background: var(--card); border: 3px solid var(--edge); display: flex; align-items: center; justify-content: center; gap: 26px; }
+  .ig svg { width: 84px; height: 84px; stroke: var(--fg); }
   .ig div { font-size: 70px; font-weight: 900; }
   .yallah { margin-top: 70px; font-size: 64px; font-weight: 900; color: var(--g); }
 </style>
 </head>
-<body>
-<div class="bg"><div class="grid" id="grid"></div><div class="glow" id="glow"></div></div>
+<body class="bg-grid">
+<div class="bgl"><div class="pat" id="pat"></div><div class="glowA" id="glow"></div><div class="glowB" id="glow2"></div></div>
 
 <div class="brand el" id="brand"><div class="logo">DA</div><div class="bname">DIGITAL APP<small>@dogital_app</small></div></div>
 
-<!-- S1 0-3 -->
 <div class="scene" id="s1">
-  <div class="wm el" id="wm1" style="top:420px">WATERMARK WATERMARK</div>
-  <div class="wm el" id="wm2" style="top:1300px">WATERMARK WATERMARK</div>
-  <div class="q el" id="q1">Ba9i katmonti<br>b <span class="hl">watermark</span>?</div>
+  <div class="wm el" id="wm1" style="top:420px"></div>
+  <div class="wm el" id="wm2" style="top:1300px"></div>
+  <div class="q hfont el" id="q1"></div>
   <div class="xmark el" id="x1"></div>
 </div>
-
-<!-- S2 3-6 -->
 <div class="scene" id="s2">
-  <div class="safi el" id="safi">SAFI! ✋</div>
-  <div class="cc el" id="cc">CapCut</div>
-  <div class="pro el" id="pro">PRO</div>
+  <div class="safi el" id="safi"></div>
+  <div class="cc hfont el" id="cc"></div>
+  <div class="pro el" id="pro"></div>
 </div>
-
-<!-- S3 6-9 -->
 <div class="scene" id="s3">
   <div class="bigLogo el" id="bl">DA</div>
   <div class="daName el" id="dn">DIGITAL APP</div>
-  <div class="coffee el" id="cf">CapCut Pro b taman<br>dyal <b>kass d l-9ahwa ☕</b></div>
+  <div class="coffee el" id="cf"></div>
 </div>
-
-<!-- S4 9-15 -->
 <div class="scene" id="s4">
-  <div class="ttl el" id="t4">L-AS3AR 🔥</div>
-  <div class="plan el" id="p1"><div class="d">1 Mois<span>chhar kamel</span></div><div class="p">30<small>DH</small></div></div>
-  <div class="plan el" id="p2"><div class="d">3 Mois<span>~17 DH f chhar</span></div><div class="p">50<small>DH</small></div></div>
-  <div class="plan best el" id="p3"><div class="rib">⭐ A7SEN OFFRE</div><div class="d">1 An<span>ghir 10 DH f chhar</span></div><div class="p">120<small>DH</small></div></div>
+  <div class="ttl el" id="t4"></div>
+  <div class="plan el" id="p1"><div class="d">1 Mois<span>chhar kamel</span></div><div class="p hfont">30<small>DH</small></div></div>
+  <div class="plan el" id="p2"><div class="d">3 Mois<span>~17 DH f chhar</span></div><div class="p hfont">50<small>DH</small></div></div>
+  <div class="plan best el" id="p3"><div class="rib">⭐ A7SEN OFFRE</div><div class="d">1 An<span>ghir 10 DH f chhar</span></div><div class="p hfont">120<small>DH</small></div></div>
 </div>
-
-<!-- S5 15-19 -->
-<div class="scene" id="s5">
-  <div class="feat el" id="f1"><svg viewBox="0 0 24 24" fill="none" stroke="#2bff4f" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg><div>Bla watermark</div></div>
-  <div class="feat el" id="f2"><svg viewBox="0 0 24 24" fill="none" stroke="#2bff4f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 10v4M8 12h2M10 10v4M14 10v4l3-4v4"/></svg><div>Export 4K</div></div>
-  <div class="feat el" id="f3"><svg viewBox="0 0 24 24" fill="none" stroke="#2bff4f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8zM18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/></svg><div>Outils IA m7lolin</div></div>
-</div>
-
-<!-- S6 19-22 -->
+<div class="scene" id="s5"><div class="feat el" id="f1"></div><div class="feat el" id="f2"></div><div class="feat el" id="f3"></div></div>
 <div class="scene" id="s6">
-  <svg class="shield el" id="sh" viewBox="0 0 24 24" fill="none" stroke="#2bff4f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="rgba(43,255,79,.12)"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke-width="2.2"/></svg>
-  <div class="gar el" id="gar">Garantie<br><span>100%</span></div>
-  <div class="act el" id="act">⚡ Activation f d9i9a</div>
+  <svg class="shield i el" id="sh" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" style="fill:var(--gB)"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke-width="2.2"/></svg>
+  <div class="gar hfont el" id="gar">Garantie<br><span>100%</span></div>
+  <div class="act el" id="act"></div>
 </div>
-
-<!-- S7 22-26 -->
 <div class="scene" id="s7">
-  <div class="cta1 el" id="c1">Commandi daba!</div>
+  <div class="cta1 hfont el" id="c1"></div>
   <div class="wa el" id="wa">
     <div class="t"><svg viewBox="0 0 24 24" fill="#052b12"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>WhatsApp</div>
     <div class="n">07 30 94 14 23</div>
   </div>
-  <div class="ig el" id="ig"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg><div>@dogital_app</div></div>
-  <div class="yallah el" id="ya">Yallah, ma t9le9ch! 🚀</div>
+  <div class="ig el" id="ig"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" style="fill:var(--fg)"/></svg><div>@dogital_app</div></div>
+  <div class="yallah el" id="ya"></div>
 </div>
-
 <div class="flash" id="flash"></div>
 
 <script>
 const $ = id => document.getElementById(id);
+const ICONS = {
+  ban: '<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>',
+  k4: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 10v4M8 12h2M10 10v4M14 10v4l3-4v4"/>',
+  spark: '<path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8zM18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/>',
+  img: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',
+  file: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>'
+};
+window.applyTheme = function (theme, bg, font) {
+  const r = document.documentElement.style;
+  for (const k of ['g', 'g2', 'ink', 'bg', 'fg', 'mut', 'warn']) r.setProperty('--' + k, theme[k]);
+  r.setProperty('--head', font.head); r.setProperty('--track', font.track);
+  document.body.className = 'bg-' + bg + (font.upper ? ' upper' : '');
+};
 
-// ---- product / hook variants: ?p=capcut|chatgpt&h=0..n
-(function () {
-  const q = new URLSearchParams(location.search);
-  const P = q.get('p') || 'capcut', H = +(q.get('h') || 0);
-  const I = {
-    ban: '<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>',
-    k4: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 10v4M8 12h2M10 10v4M14 10v4l3-4v4"/>',
-    spark: '<path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8zM18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/>',
-    img: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',
-    file: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>'
-  };
-  const V = {
-    capcut: {
-      wm: 'WATERMARK WATERMARK',
-      hooks: ['Ba9i katmonti<br>b <span class="hl">watermark</span>?', 'Videos dyalek<br>fihom <span class="hl">watermark</span>?', 'CapCut kaytleb<br>lik <span class="hl">PRO</span>?'],
-      name: 'CapCut', badge: 'PRO', coffee: 'CapCut Pro b taman<br>dyal <b>kass d l-9ahwa ☕</b>',
-      feats: [['ban', 'Bla watermark'], ['k4', 'Export 4K'], ['spark', 'Outils IA m7lolin']]
-    },
-    chatgpt: {
-      wm: 'LIMITE LIMITE LIMITE',
-      hooks: ['Ba9i m7bous<br>f <span class="hl">limite</span>?', 'ChatGPT kay9ol<br>lik <span class="hl">tsenna</span>?', 'Bghiti IA<br><span class="hl">bla 7doud</span>?'],
-      name: 'ChatGPT', badge: 'PLUS', coffee: 'ChatGPT Plus b taman<br>dyal <b>kass d l-9ahwa ☕</b>',
-      feats: [['spark', 'Modèles avancés'], ['img', 'Génération tsawer'], ['file', 'Analyse fichiers']]
-    }
-  };
-  const v = V[P] || V.capcut;
-  $('wm1').textContent = $('wm2').textContent = v.wm;
-  $('q1').innerHTML = v.hooks[H % v.hooks.length];
-  $('cc').textContent = v.name; $('pro').textContent = v.badge; $('cf').innerHTML = v.coffee;
-  ['f1', 'f2', 'f3'].forEach((id, i) => {
-    const [k, t] = v.feats[i];
-    $(id).innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="#2bff4f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg><div>${t}</div>`;
+// default timing (no voice): seconds per scene
+let SC = [3, 3, 3, 6, 4, 3, 4.5], START = [], TR = 'fade';
+function times() { START = []; let a = 0; for (const d of SC) { START.push(a); a += d; } return a; }
+times();
+
+// spec: { theme, bg, font, transition, info, screen, durations? }
+window.setup = function (s) {
+  applyTheme(s.theme, s.bg, s.font);
+  TR = s.transition || 'fade';
+  if (s.durations) SC = s.durations;
+  const total = times();
+  const i = s.info, sc = s.screen;
+  $('wm1').textContent = $('wm2').textContent = i.wm;
+  $('q1').innerHTML = sc.hook;
+  $('safi').textContent = sc.reveal;
+  $('cc').textContent = i.name; $('cc').classList.toggle('long', !!i.long);
+  $('pro').textContent = i.badge;
+  $('cf').innerHTML = sc.brand;
+  $('t4').textContent = sc.priceTitle;
+  ['f1', 'f2', 'f3'].forEach((id, k) => {
+    const [ic, t] = i.feats[k];
+    $(id).innerHTML = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${ICONS[ic]}</svg><div>${t}</div>`;
   });
-})();
+  $('act').textContent = sc.trust;
+  $('c1').textContent = sc.cta;
+  $('ya').textContent = sc.closing;
+  window.render(0);
+  return total;
+};
+
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const prog = (t, a, d) => clamp((t - a) / d);
 const easeOut = x => 1 - Math.pow(1 - x, 3);
 const back = x => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
 function set(id, o, tf) { const e = $(id); e.style.opacity = o; e.style.transform = tf || ''; }
-// pop-in: starts at time a
 function pop(id, t, a, d = .45) { const p = prog(t, a, d); set(id, clamp(p * 2), `scale(${.6 + .4 * back(p)})`); }
 function slideUp(id, t, a, d = .5) { const p = easeOut(prog(t, a, d)); set(id, p, `translateY(${(1 - p) * 120}px)`); }
 function slideX(id, t, a, dir = 1, d = .5) { const p = easeOut(prog(t, a, d)); set(id, p, `translateX(${(1 - p) * 300 * dir}px)`); }
 
-const scenes = [['s1', 0, 3], ['s2', 3, 6], ['s3', 6, 9], ['s4', 9, 15], ['s5', 15, 19], ['s6', 19, 22], ['s7', 22, 26.5]];
+function sceneStyle(el, inP, outP) {
+  const o = Math.min(inP, outP);
+  el.style.opacity = o; el.style.transform = ''; el.style.clipPath = '';
+  const ei = easeOut(inP), eo = easeOut(outP);
+  if (TR === 'slide') el.style.transform = `translateX(${(1 - ei) * 260 - (1 - eo) * 260}px)`;
+  else if (TR === 'zoom') el.style.transform = `scale(${1 + (1 - ei) * .18 - (1 - eo) * .1})`;
+  else if (TR === 'wipe') { el.style.opacity = outP; el.style.clipPath = `inset(${(1 - ei) * 100}% 0 0 0)`; }
+}
 
 window.render = function (t) {
-  // background motion
-  $('grid').style.transform = `translateY(${(t * 25) % 60}px)`;
-  $('glow').style.left = (540 - 600 + Math.sin(t * .6) * 220) + 'px';
-  $('glow').style.top = (900 - 600 + Math.cos(t * .45) * 300) + 'px';
+  $('pat').style.transform = `translateY(${(t * 25) % 60}px)`;
+  $('glow').style.left = (540 - 550 + Math.sin(t * .6) * 220) + 'px';
+  $('glow').style.top = (900 - 550 + Math.cos(t * .45) * 300) + 'px';
+  $('glow2').style.left = (300 + Math.cos(t * .35) * 200) + 'px';
+  $('glow2').style.top = (1300 + Math.sin(t * .5) * 160) + 'px';
 
-  for (const [id, a, b] of scenes) {
-    const fi = prog(t, a, .25), fo = 1 - prog(t, b - .25, .25);
-    $(id).style.opacity = Math.min(fi, fo);
+  const N = SC.length;
+  for (let k = 0; k < N; k++) {
+    const a = START[k], b = a + SC[k];
+    const inP = k === 0 ? 1 : prog(t, a, .3), outP = k === N - 1 ? 1 : 1 - prog(t, b - .25, .25);
+    sceneStyle($('s' + (k + 1)), inP, outP);
   }
-  // brand bar (hidden on S3 where big logo shows)
-  const bOn = t < 6 || t > 9;
-  $('brand').style.opacity = bOn ? Math.min(prog(t, .2, .4), 1) : 0;
+  const [a1, a2, a3, a4, a5, a6, a7] = START, [d1, d2, d3, d4, d5, d6, d7] = SC;
+  $('brand').style.opacity = (t < a3 || t > a4) ? Math.min(prog(t, .2, .4), 1) : 0;
 
   // S1
-  const sh = t < 2.4 ? Math.sin(t * 40) * 6 : 0;
+  const sh = t < d1 - .6 ? Math.sin(t * 40) * 6 : 0;
   set('wm1', 1, `rotate(-25deg) translateX(${-200 + t * 60}px)`);
   set('wm2', 1, `rotate(-25deg) translateX(${-400 - t * 60}px)`);
   { const p = back(prog(t, .1, .5)); set('q1', clamp(prog(t, .1, .3)), `scale(${.7 + .3 * p}) translateX(${sh}px)`); }
-  { const p = easeOut(prog(t, 2.1, .3)); set('x1', p ? 1 : 0, `rotate(-12deg) scaleX(${p})`); }
+  { const p = easeOut(prog(t, Math.max(.8, d1 - .9), .3)); set('x1', p ? 1 : 0, `rotate(-12deg) scaleX(${p})`); }
 
   // S2
-  pop('safi', t, 3.1); pop('cc', t, 3.5, .5); pop('pro', t, 4.1, .5);
-  if (t > 4.6 && t < 6) { const k = 1 + Math.sin((t - 4.6) * 6) * .03; $('pro').style.transform = `scale(${k}) rotate(-3deg)`; }
+  pop('safi', t, a2 + .1); pop('cc', t, a2 + .45, .5); pop('pro', t, a2 + .95, .5);
+  if (t > a2 + 1.45 && t < a3) $('pro').style.transform = `scale(${1 + Math.sin((t - a2 - 1.45) * 6) * .03}) rotate(-3deg)`;
 
   // S3
-  pop('bl', t, 6.1, .6);
-  if (t > 6.7) $('bl').style.transform = `scale(${1 + Math.sin((t - 6.7) * 4) * .03})`;
-  slideUp('dn', t, 6.6); slideUp('cf', t, 7.3);
+  pop('bl', t, a3 + .1, .6);
+  if (t > a3 + .7) $('bl').style.transform = `scale(${1 + Math.sin((t - a3 - .7) * 4) * .03})`;
+  slideUp('dn', t, a3 + .5); slideUp('cf', t, a3 + 1.0);
 
-  // S4  (voice: 1 chhar ~9.5, 3 chhour ~11.3, l-3am ~13)
-  slideUp('t4', t, 9.1); slideX('p1', t, 9.5, -1); slideX('p2', t, 11.2, 1); pop('p3', t, 12.9, .6);
-  if (t > 13.5 && t < 15) $('p3').style.transform = `scale(${1 + Math.sin((t - 13.5) * 5) * .025})`;
+  // S4: plans follow the voice (1 mois, 3 mois, 1 an spread over the scene)
+  slideUp('t4', t, a4 + .1); slideX('p1', t, a4 + d4 * .08, -1); slideX('p2', t, a4 + d4 * .33, 1); pop('p3', t, a4 + d4 * .58, .6);
+  if (t > a4 + d4 * .58 + .6 && t < a5) $('p3').style.transform = `scale(${1 + Math.sin((t - a4) * 5) * .025})`;
 
   // S5
-  slideX('f1', t, 15.2, -1); slideX('f2', t, 16.3, 1); slideX('f3', t, 17.3, -1);
+  slideX('f1', t, a5 + .15, -1); slideX('f2', t, a5 + d5 * .3, 1); slideX('f3', t, a5 + d5 * .58, -1);
 
   // S6
-  pop('sh', t, 19.1, .6); slideUp('gar', t, 19.5); pop('act', t, 20.5);
+  pop('sh', t, a6 + .1, .6); slideUp('gar', t, a6 + .45); pop('act', t, a6 + Math.min(1.4, d6 * .5));
 
   // S7
-  slideUp('c1', t, 22.1); pop('wa', t, 22.6, .55); pop('ig', t, 24.0, .5); slideUp('ya', t, 25.0);
-  if (t > 23.2) $('wa').style.transform = `scale(${1 + Math.sin((t - 23.2) * 6) * .02})`;
+  slideUp('c1', t, a7 + .1); pop('wa', t, a7 + .55, .55); pop('ig', t, a7 + Math.min(1.8, d7 * .4), .5); slideUp('ya', t, a7 + Math.min(2.8, d7 * .62));
+  if (t > a7 + 1.1) $('wa').style.transform = `scale(${1 + Math.sin((t - a7) * 6) * .02})`;
 
-  // flash transitions
   let f = 0;
-  for (const c of [3, 9, 22]) { const d = Math.abs(t - c); if (d < .18) f = Math.max(f, (1 - d / .18) * .55); }
+  for (const c of [a2, a4, a7]) { const d = Math.abs(t - c); if (d < .18) f = Math.max(f, (1 - d / .18) * .5); }
   $('flash').style.opacity = f;
 };
 window.render(0);

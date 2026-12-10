@@ -2,34 +2,189 @@
   "igUserId": "17841449212850489",
   "pageId": "382104578315475",
   "graphVersion": "v21.0",
+  "voice": {
+    "voiceId": "pNCAEmZFNur1TpjR9TC0",
+    "voiceName": "Badr - Warm Moroccan Darija Narrator",
+    "models": ["eleven_v3", "eleven_multilingual_v2"],
+    "settings": { "stability": 0.5, "similarity_boost": 0.75, "style": 0.2, "use_speaker_boost": true }
+  },
   "products": ["capcut", "chatgpt"],
-  "designs": ["A", "B"],
-  "hooksPerProduct": 3,
-  "hashtags": "#maroc #morocco #casablanca #rabat #marrakech #digitalapp #abonnement",
-  "captions": {
-    "capcut": {
-      "image": [
-        "🔥 CapCut PRO b a7san taman f lmghrib!\n\n✅ 1 Mois: 30 DH\n✅ 3 Mois: 50 DH\n⭐ 1 An: 120 DH (ghir 10 DH f chhar)\n\n🛡️ Garantie 100% · ⚡ Activation f d9aye9\n📲 WhatsApp: 07 30 94 14 23",
-        "Montage bla watermark w export 4K 🎬\nCapCut PRO daba b 30 DH f chhar, wla 120 DH l l-3am kamel!\n\n🛡️ Garantie · ⚡ Activation rapide\n📲 Sifet lina f WhatsApp: 07 30 94 14 23",
-        "Bghiti tmonti b7al les pros? 🎥\nCapCut PRO: 30 DH / 50 DH / 120 DH\nKolchi m7loul: outils IA, 4K, bla watermark.\n\n📲 WhatsApp: 07 30 94 14 23"
+  "productInfo": {
+    "capcut": { "name": "CapCut", "badge": "PRO", "ar": "كاب كات برو", "long": false, "wm": "WATERMARK WATERMARK",
+      "feats": [["ban", "Bla watermark"], ["k4", "Export 4K"], ["spark", "Outils IA m7lolin"]],
+      "posterFeats": [["shield", "Garantie 100%"], ["bolt", "Activation f d9aye9"], ["head", "Support 24/7"], ["ban", "Bla watermark"], ["k4", "Export 4K"], ["spark", "Outils IA Pro"]],
+      "tags": "#capcut #capcutpro #montage #videoediting" },
+    "chatgpt": { "name": "ChatGPT", "badge": "PLUS", "ar": "تشات جي بي تي بلاس", "long": true, "wm": "LIMITE LIMITE LIMITE",
+      "feats": [["spark", "Modèles avancés"], ["img", "Génération tsawer"], ["file", "Analyse fichiers"]],
+      "posterFeats": [["shield", "Garantie 100%"], ["bolt", "Activation f d9aye9"], ["head", "Support 24/7"], ["spark", "Modèles avancés"], ["img", "Génération tsawer"], ["file", "Analyse fichiers"]],
+      "tags": "#chatgpt #chatgptplus #ia #intelligenceartificielle" }
+  },
+
+  "reel": {
+    "hooks": {
+      "capcut": [
+        ["Ba9i katmonti<br>b <span class=\"hl\">watermark</span>?", "باقي كتمونطي بكاب كات وفيه الواترمارك؟"],
+        ["Videos dyalek<br>fihom <span class=\"hl\">watermark</span>?", "الفيديوهات ديالك باقي فيهم الواترمارك؟"],
+        ["CapCut kaytleb<br>lik <span class=\"hl\">PRO</span>?", "كاب كات كيطلب منك تخلص البرو؟"],
+        ["Bghiti tmonti<br>b7al <span class=\"hl\">les pros</span>?", "بغيتي تمونطي بحال البروفيسيونيلز؟"],
+        ["L-export dyalek<br><span class=\"hl\">machi 4K</span>?", "الإكسبور ديالك باقي ماشي فور كا؟"],
+        ["3iyiti m3a<br><span class=\"hl\">les limites</span>?", "عييتي مع الليميت ديال كاب كات؟"],
+        ["Les effets <span class=\"hl\">PRO</span><br>msdoudin 3lik?", "الإيفي ديال البرو مسدودين عليك؟"],
+        ["Content creator<br>w <span class=\"hl\">bla PRO</span>?", "كونتنت كرياتور وما عندكش البرو؟"]
       ],
-      "reel": [
-        "Safi m3a l-watermark! 🚫 CapCut PRO b taman dyal kass d l-9ahwa ☕\n1 Mois 30 DH · 3 Mois 50 DH · 1 An 120 DH\n📲 WhatsApp: 07 30 94 14 23",
-        "CapCut PRO ✋ bla watermark, export 4K, outils IA 🔥\nGarantie 100% w activation f d9i9a.\n📲 07 30 94 14 23",
-        "Tmonta b7al l-pros b 10 DH f chhar 😎 (offre 1 An b 120 DH)\n📲 WhatsApp: 07 30 94 14 23"
+      "chatgpt": [
+        ["Ba9i m7bous<br>f <span class=\"hl\">limite</span>?", "باقي محبوس فالليميت ديال تشات جي بي تي؟"],
+        ["ChatGPT kay9ol<br>lik <span class=\"hl\">tsenna</span>?", "تشات جي بي تي كيقول ليك تسنا شوية؟"],
+        ["Bghiti IA<br><span class=\"hl\">bla 7doud</span>?", "بغيتي ذكاء اصطناعي بلا حدود؟"],
+        ["Bghiti tsawer<br>b <span class=\"hl\">l-IA</span>?", "بغيتي تصاوب تصاور بالذكاء الاصطناعي؟"],
+        ["Khdma, 9raya<br>w <span class=\"hl\">projets</span>?", "عندك الخدمة، القراية، والمشاريع؟"],
+        ["L-version <span class=\"hl\">gratuite</span><br>ma kafyach?", "النسخة المجانية ما بقاتش كافياك؟"],
+        ["Bghiti t7ell<br><span class=\"hl\">fichiers PDF</span>?", "بغيتي تحلل الفيشيات والبي دي إف ديالك؟"],
+        ["Bghiti <span class=\"hl\">a9wa</span><br>modèles?", "بغيتي أقوى الموديلات ديال الذكاء الاصطناعي؟"]
       ]
     },
-    "chatgpt": {
-      "image": [
-        "🤖 ChatGPT PLUS b a7san taman f lmghrib!\n\n✅ 1 Mois: 30 DH\n✅ 3 Mois: 50 DH\n⭐ 1 An: 120 DH (ghir 10 DH f chhar)\n\n🛡️ Garantie 100% · ⚡ Activation f d9aye9\n📲 WhatsApp: 07 30 94 14 23",
-        "Modèles avancés, génération tsawer w analyse dyal les fichiers 🚀\nChatGPT PLUS daba b 30 DH f chhar!\n\n🛡️ Garantie · ⚡ Activation rapide\n📲 WhatsApp: 07 30 94 14 23",
-        "Khddem b IA b7al l-pros 💡\nChatGPT PLUS: 30 DH / 50 DH / 120 DH\n\n📲 Sifet lina f WhatsApp: 07 30 94 14 23"
+    "reveals": [
+      ["SAFI! ✋", "صافي! ما بقيتيش محتاج تخلص بزاف!"],
+      ["HANA JINA! 🔥", "هانا جينا! عندنا الحل ليك."],
+      ["LA7E9 3LINA! 🚀", "لاحق علينا، الحل ساهل بزاف!"],
+      ["MA TKHAFCH! 😎", "ما تخافش، عندنا الحل!"],
+      ["SM3 HADI! 👂", "سمع هادي مزيان!"]
+    ],
+    "brands": [
+      ["{name} {badge} b taman<br>dyal <b>kass d l-9ahwa ☕</b>", "مع ديجيتال آب، {ar} ولى بثمن كاس ديال القهوة."],
+      ["{name} {badge}<br><b>b a7san taman f lmghrib 🇲🇦</b>", "مع ديجيتال آب، {ar} بأحسن ثمن فالمغريب."],
+      ["{name} {badge}<br><b>wlla f yeddik daba 🤝</b>", "ديجيتال آب كتجيب ليك {ar} بثمن مناسب بزاف."],
+      ["Abonnement <b>original</b><br>{name} {badge} ✅", "اشتراك أوريجينال ديال {ar}، من عند ديجيتال آب."]
+    ],
+    "prices": [
+      ["L-AS3AR 🔥", "شهر بتلاتين درهم... تلت شهور بخمسين... والعام كامل غير بمية وعشرين درهم!"],
+      ["CHOUF L-AS3AR 👇", "تلاتين درهم للشهر، خمسين لتلت شهور، والعام كامل غير بمية وعشرين درهم!"],
+      ["OFFRES 💰", "الشهر غير بتلاتين درهم، تلت شهور بخمسين، والعام بمية وعشرين، يعني عشرة دراهم فالشهر!"]
+    ],
+    "feats": {
+      "capcut": [
+        "بلا واترمارك، إكسبور فور كا، وكاع الأوتيلز ديال الذكاء الاصطناعي محلولين.",
+        "تقدر تخرج فيديوهات بلا واترمارك، بجودة فور كا، ومعاها أدوات الذكاء الاصطناعي.",
+        "كولشي محلول: بلا واترمارك، الفور كا، وكاع الأدوات ديال البرو."
       ],
-      "reel": [
-        "Safi m3a l-limite! 🤖 ChatGPT PLUS b taman dyal kass d l-9ahwa ☕\n1 Mois 30 DH · 3 Mois 50 DH · 1 An 120 DH\n📲 WhatsApp: 07 30 94 14 23",
-        "ChatGPT PLUS ⚡ modèles avancés, tsawer, fichiers.\nGarantie 100% w activation f d9i9a.\n📲 07 30 94 14 23",
-        "IA bla 7doud b 10 DH f chhar 😎 (offre 1 An b 120 DH)\n📲 WhatsApp: 07 30 94 14 23"
+      "chatgpt": [
+        "أقوى الموديلات، تصاوب التصاور، وتحلل الفيشيات ديالك.",
+        "خدم بالموديلات المتقدمة، صاوب تصاور، وحلل أي فيشي بسهولة.",
+        "موديلات قوية، تصاور بالذكاء الاصطناعي، وتحليل ديال الفيشيات."
       ]
-    }
-  }
+    },
+    "trust": [
+      ["⚡ Activation f d9i9a", "كارونتي مية فالمية، والأكتيفاسيون فدقيقة."],
+      ["⚡ Activation rapide", "مضمون مية فالمية، والتفعيل سريع بزاف."],
+      ["🤝 Support 24/7", "كارونتي كاملة، والسبور معاك ديما."],
+      ["💬 Kanjawbok f l-7in", "مضمون مية فالمية، وكنجاوبوك فالحين."]
+    ],
+    "ctas": [
+      ["Commandi daba!", "صيفط لينا فالواتساب: zéro sept, trente, quatre-vingt-quatorze, quatorze, vingt-trois. يالاه، ما تقلقش!", "Yallah, ma t9le9ch! 🚀"],
+      ["Sifet lina daba!", "كوموندي دابا فالواتساب، ولا دخل للبروفايل ديالنا ديجيتال آب.", "Nsennawk! 👋"],
+      ["Ma tdi3ch l-forsa!", "ما تضيعش الفرصة، صيفط لينا فالواتساب دابا!", "Yallah! ⏳"],
+      ["Commandi f WhatsApp!", "الرقم ديال الواتساب كاين فالشاشة، صيفط لينا دابا!", "Yallah, ma t9le9ch! 🚀"]
+    ]
+  },
+
+  "poster": {
+    "taglines": {
+      "capcut": [
+        "<b>Montage bla limites</b> · bla watermark · b a7san taman f lmghrib",
+        "<b>Tmonta b7al l-pros</b> · export 4K · outils IA",
+        "<b>Bla watermark</b> · effets PRO · activation f d9aye9",
+        "<b>Content creator?</b> · CapCut PRO b taman dyal kass d l-9ahwa",
+        "<b>Kolchi m7loul</b> · 4K · IA · bla watermark"
+      ],
+      "chatgpt": [
+        "<b>L-IA l-9wiya</b> · tsawer · fichiers · b a7san taman f lmghrib",
+        "<b>Khdma w 9raya</b> · modèles avancés · bla tsenna",
+        "<b>Tsawer b l-IA</b> · analyse PDF · réponses dghya",
+        "<b>Bla limite</b> · ChatGPT PLUS b taman dyal kass d l-9ahwa",
+        "<b>A9wa modèles</b> · tsawer · fichiers · voice"
+      ]
+    },
+    "chips": ["⚡ ACTIVATION RAPIDE", "🛡️ GARANTIE 100%", "🇲🇦 MADE IN MAROC", "🔥 OFFRE LIMITÉE"],
+    "ribbons": ["⭐ A7SEN OFFRE", "🔥 L-AKTAR TALAB", "💎 MEILLEUR PRIX"],
+    "kickers": ["ABONNEMENT", "OFFRE SPÉCIALE", "PREMIUM"],
+    "arabic": ["اشتراكات بأفضل ثمن", "عرض خاص", "اشتراك أصلي ومضمون"]
+  },
+
+  "captions": {
+    "openers": {
+      "capcut": {
+        "image": [
+          "🔥 CapCut PRO b a7san taman f lmghrib!",
+          "Montage bla watermark w export 4K 🎬",
+          "Bghiti tmonti b7al les pros? 🎥",
+          "Content creator? Hadi lik 👇",
+          "Safi m3a l-watermark! 🚫"
+        ],
+        "reel": [
+          "Safi m3a l-watermark! 🚫 CapCut PRO b taman dyal kass d l-9ahwa ☕",
+          "CapCut PRO ✋ bla watermark, export 4K, outils IA 🔥",
+          "Tmonta b7al l-pros b 10 DH f chhar 😎",
+          "Videos dyalek ghadi yweliw PRO 🎬",
+          "Ba9i katmonti b watermark? 👀"
+        ]
+      },
+      "chatgpt": {
+        "image": [
+          "🤖 ChatGPT PLUS b a7san taman f lmghrib!",
+          "Modèles avancés, tsawer w fichiers 🚀",
+          "Khddem b l-IA b7al l-pros 💡",
+          "Bla limite, bla tsenna ⚡",
+          "L-IA l-9wiya f yeddik 🤝"
+        ],
+        "reel": [
+          "Safi m3a l-limite! 🤖 ChatGPT PLUS b taman dyal kass d l-9ahwa ☕",
+          "ChatGPT PLUS ⚡ modèles avancés, tsawer, fichiers.",
+          "IA bla 7doud b 10 DH f chhar 😎",
+          "Khdma, 9raya, projets: ChatGPT PLUS m3ak 💼",
+          "Ba9i m7bous f limite? 👀"
+        ]
+      }
+    },
+    "prices": [
+      "✅ 1 Mois: 30 DH\n✅ 3 Mois: 50 DH\n⭐ 1 An: 120 DH (ghir 10 DH f chhar)",
+      "1 Mois 30 DH · 3 Mois 50 DH · 1 An 120 DH",
+      "💰 30 DH / 50 DH / 120 DH (1 mois / 3 mois / 1 an)"
+    ],
+    "trust": [
+      "🛡️ Garantie 100% · ⚡ Activation f d9aye9",
+      "🛡️ Garantie · ⚡ Activation rapide · 🤝 Support",
+      "✅ Abonnement original w mdmoun"
+    ],
+    "ctas": [
+      "📲 WhatsApp: 07 30 94 14 23",
+      "📲 Sifet lina f WhatsApp: 07 30 94 14 23",
+      "📲 Commandi daba: 07 30 94 14 23 (WhatsApp)"
+    ],
+    "hashtags": "#maroc #morocco #casablanca #rabat #marrakech #digitalapp #abonnement"
+  },
+
+  "themes": [
+    { "name": "neon",   "g": "#2bff4f", "g2": "#14c93a", "ink": "#041a08", "bg": "#050806", "fg": "#ffffff", "mut": "#b9c9bc", "warn": "#ff4d4d" },
+    { "name": "blue",   "g": "#3da2ff", "g2": "#1f6fe0", "ink": "#021025", "bg": "#040812", "fg": "#ffffff", "mut": "#b4c3da", "warn": "#ff5a5a" },
+    { "name": "pink",   "g": "#ff3d8b", "g2": "#d61f6c", "ink": "#24020f", "bg": "#0c0408", "fg": "#ffffff", "mut": "#dcb8c6", "warn": "#ffd23d" },
+    { "name": "orange", "g": "#ff8a1f", "g2": "#e0650a", "ink": "#241002", "bg": "#0d0703", "fg": "#ffffff", "mut": "#dcc6b4", "warn": "#ff4d4d" },
+    { "name": "purple", "g": "#a66bff", "g2": "#7c3ff0", "ink": "#12052a", "bg": "#08050f", "fg": "#ffffff", "mut": "#c9bcdc", "warn": "#ff5a7a" },
+    { "name": "gold",   "g": "#ffc83d", "g2": "#e0a21a", "ink": "#241a02", "bg": "#0b0904", "fg": "#ffffff", "mut": "#dcd2b4", "warn": "#ff4d4d" },
+    { "name": "cyan",   "g": "#22e5e5", "g2": "#10b5c0", "ink": "#022426", "bg": "#031012", "fg": "#ffffff", "mut": "#b4d6d8", "warn": "#ff5a5a" },
+    { "name": "red",    "g": "#ff4747", "g2": "#d92525", "ink": "#2a0303", "bg": "#0d0404", "fg": "#ffffff", "mut": "#dcbcbc", "warn": "#ffd23d" },
+    { "name": "lightgreen", "g": "#16b33e", "g2": "#0f9431", "ink": "#ffffff", "bg": "#f1f7ef", "fg": "#0b1a0e", "mut": "#4d6352", "warn": "#e02424" },
+    { "name": "lightblue",  "g": "#2563eb", "g2": "#1d4ed8", "ink": "#ffffff", "bg": "#eef3fb", "fg": "#0b1530", "mut": "#4a5878", "warn": "#e02424" },
+    { "name": "lightrose",  "g": "#e8336d", "g2": "#c21f55", "ink": "#ffffff", "bg": "#fbf1ee", "fg": "#2a0b14", "mut": "#7a5560", "warn": "#d97706" },
+    { "name": "mint",   "g": "#19e6a5", "g2": "#0fb985", "ink": "#03251a", "bg": "#04100c", "fg": "#ffffff", "mut": "#b4d8cc", "warn": "#ff5a5a" }
+  ],
+  "backgrounds": ["grid", "dots", "stripes", "rings", "aurora", "plain"],
+  "fonts": [
+    { "name": "segoe",  "head": "\"Segoe UI\", \"Noto Sans\"", "upper": false, "track": "-4px" },
+    { "name": "lato",   "head": "\"Lato\", \"Bahnschrift\", \"Segoe UI\"", "upper": false, "track": "-3px" },
+    { "name": "roboto", "head": "\"Roboto\", \"Arial\"", "upper": true, "track": "-2px" },
+    { "name": "serif",  "head": "\"Noto Serif\", \"Georgia\"", "upper": false, "track": "-2px" },
+    { "name": "open",   "head": "\"Open Sans\", \"Verdana\"", "upper": true, "track": "-3px" }
+  ],
+  "layouts": ["A", "B", "C"],
+  "transitions": ["fade", "slide", "zoom", "wipe"]
 }

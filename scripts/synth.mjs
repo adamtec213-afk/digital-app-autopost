@@ -1,11 +1,18 @@
-// Synthesizes a 26.5s upbeat background track (120 BPM, A minor) synced to the ad's cuts.
+// Synthesizes an upbeat background track synced to the ad's scene cuts.
+// Usage: node synth.mjs out.wav [--dur 26.5] [--seed N] [--cuts 3,6,9,15,19,22]
+// The seed changes tempo, key and chord progression so each day's track is different.
 import fs from 'node:fs';
 const out = process.argv[2];
-const SR = 44100, DUR = 26.5, N = Math.floor(SR * DUR);
+const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
+const SEED = parseInt(arg('--seed', '0'), 10) || 0;
+const DUR = parseFloat(arg('--dur', '26.5'));
+const CUTS = arg('--cuts', '3,6,9,15,19,22').split(',').map(Number);
+const SR = 44100, N = Math.floor(SR * DUR);
 const L = new Float32Array(N), R = new Float32Array(N);
-const BPM = 120, BEAT = 60 / BPM, BAR = BEAT * 4;
-const MUSIC_START = 3.0; // drop at the "SAFI!" cut
-let seed = 1; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647 * 2 - 1;
+const BPM = [112, 118, 120, 124, 128][SEED % 5], BEAT = 60 / BPM, BAR = BEAT * 4;
+const KEY = [0, 2, -2, 3, -3, 5, -4][SEED % 7];
+const MUSIC_START = CUTS[0]; // drop at the first cut
+let seed = 1 + SEED; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647 * 2 - 1;
 const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
 function add(t0, len, fn, gl = 1, gr = 1) {
   const s0 = Math.floor(t0 * SR), n = Math.floor(len * SR);
@@ -47,12 +54,18 @@ function riser(t, len, g = .22) {
   add(t, len, (x) => { const p = x / len; const n = rnd(); lp += (.01 + .5 * p * p) * (n - lp); return lp * p * p * g * 2.2; }, .8, 1.2);
 }
 // ---- arrangement
-const chords = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]]; // Am F C G
-const roots = [45, 41, 48, 43];
-// Intro 0-3: filtered pad + ticking hats + riser
-pad(0, [57, 60, 64, 69], 3.0, .035);
-for (let b = 0; b < 6; b++) hat(b * BEAT, false, .06);
-riser(1.6, 1.4);
+const PROGS = [
+  [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]], // Am F C G
+  [[57, 60, 64], [55, 59, 62], [53, 57, 60], [52, 56, 59]], // Am G F E
+  [[57, 60, 64], [52, 55, 59], [53, 57, 60], [55, 59, 62]], // Am Em F G
+  [[53, 57, 60], [55, 59, 62], [57, 60, 64], [57, 60, 64]]  // F G Am Am
+];
+const chords = PROGS[Math.floor(SEED / 5) % PROGS.length].map(c => c.map(n => n + KEY));
+const roots = chords.map(c => c[0] - 12);
+// Intro: filtered pad + ticking hats + riser into the first cut
+pad(0, [...chords[0], chords[0][0] + 12], MUSIC_START, .035);
+for (let t = 0; t < MUSIC_START - .05; t += BEAT / 2) hat(t, false, .06);
+riser(Math.max(0, MUSIC_START - 1.4), Math.min(1.4, MUSIC_START));
 // Main 3 - 26.5
 for (let t = MUSIC_START, bar = 0; t < DUR - .01; t += BAR, bar++) {
   const ci = bar % 4;
@@ -72,10 +85,10 @@ for (let t = MUSIC_START, bar = 0; t < DUR - .01; t += BAR, bar++) {
   if (bar % 2 === 1) { const m = chords[ci].map(n => n + 12); [0, .75, 1.5, 2.25, 3].forEach((o, i) => pluck(t + o * BEAT, m[i % 3] + (i === 4 ? 12 : 0))); }
 }
 // accents synced to video cuts
-impact(3.0, .55); impact(9.0, .4); impact(22.0, .5);
-riser(7.6, 1.4, .16); riser(20.6, 1.4, .18);
+impact(CUTS[0], .55); if (CUTS[2]) impact(CUTS[2], .4); if (CUTS[5]) impact(CUTS[5], .5);
+if (CUTS[2]) riser(CUTS[2] - 1.4, 1.4, .16); if (CUTS[5]) riser(CUTS[5] - 1.4, 1.4, .18);
 // ending sting
-impact(25.3, .35);
+impact(DUR - 1.2, .35);
 // ---- master: gentle fade in/out, soft clip, normalize
 let peak = 0;
 for (let i = 0; i < N; i++) {

@@ -32,13 +32,14 @@ jobs:
       - name: Fonts + ffmpeg
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-noto-color-emoji > /dev/null
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-noto-color-emoji fonts-lato fonts-roboto fonts-open-sans > /dev/null
 
       - run: npm ci
 
       - name: Generate image + video
         env:
           CHROME_PATH: /usr/bin/google-chrome
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         run: node scripts/render.mjs
 
       - uses: actions/upload-artifact@v4
